@@ -1,3 +1,3 @@
 export default function EpisodioDetalle() {
-	return <h1>Detalle del episodio</h1>;
+  return <h1>Detalle del episodio</h1>;
 }
