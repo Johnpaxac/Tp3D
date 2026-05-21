@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { useParams } from "react-router-dom";
 import axios from "axios";
 import Carga from "../componentes/Carga";
@@ -78,11 +79,15 @@ function PersonajeDetalle() {
               <strong>Origen:</strong> {personaje.origin.name}
             </p>
             <h3>Episodios</h3>
-            <ul>
+            <ul className="lista-episodios">
               {personaje.episode.map((episodioUrl) => {
                 const partes = episodioUrl.split("/");
                 const episodioId = partes[partes.length - 1];
-                return <li key={episodioId}>Episodio {episodioId}</li>;
+                return (
+                  <li key={episodioId}>
+                    <Link to={`/episodio/${episodioId}`}>Episodio {episodioId}</Link>
+                  </li>
+                );
               })}
             </ul>
           </div>

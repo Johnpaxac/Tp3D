@@ -93,6 +93,30 @@ h1 {
   width: min(100%, 1100px);
 }
 
+.detalle-episodio {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.episodio-detalle {
+  width: min(100%, 1100px);
+  margin: 0 auto;
+  padding: 0;
+  overflow: hidden;
+}
+
+.episodio-contenido {
+  padding: 24px;
+}
+
+.episodio-personajes {
+  margin-top: 20px;
+}
+
+.episodio-personajes .card-contenido {
+  padding: 14px 15px 16px;
+}
+
 .personaje-card {
   padding: 0;
   overflow: hidden;
