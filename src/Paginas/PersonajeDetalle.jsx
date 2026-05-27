@@ -8,6 +8,7 @@ import MensajeError from "../componentes/MensajeError";
 function PersonajeDetalle() {
   const { id } = useParams();
   const [personaje, setPersonaje] = useState(null);
+  const [episodios, setEpisodios] = useState([]);
   const [cargandoDetalle, setCargandoDetalle] = useState(true);
   const [errorDetalle, setErrorDetalle] = useState("");
 
@@ -32,7 +33,29 @@ function PersonajeDetalle() {
           return;
         }
 
-        setPersonaje(respuesta.data);
+        const personajeData = respuesta.data;
+        setPersonaje(personajeData);
+        setEpisodios([]);
+
+        const episodioIds = personajeData.episode
+          .map((episodioUrl) => episodioUrl.split("/").pop())
+          .join(",");
+
+        if (episodioIds) {
+          const respuestaEpisodios = await axios.get(
+            `https://rickandmortyapi.com/api/episode/${episodioIds}`
+          );
+
+          if (!activo) {
+            return;
+          }
+
+          const episodiosCargados = Array.isArray(respuestaEpisodios.data)
+            ? respuestaEpisodios.data
+            : [respuestaEpisodios.data];
+
+          setEpisodios(episodiosCargados);
+        }
       } catch (err) {
         if (!activo) {
           return;
@@ -80,15 +103,13 @@ function PersonajeDetalle() {
             </p>
             <h3>Episodios</h3>
             <ul className="lista-episodios">
-              {personaje.episode.map((episodioUrl) => {
-                const partes = episodioUrl.split("/");
-                const episodioId = partes[partes.length - 1];
-                return (
-                  <li key={episodioId}>
-                    <Link to={`/episodio/${episodioId}`}>Episodio {episodioId}</Link>
-                  </li>
-                );
-              })}
+              {episodios.map((episodio) => (
+                <li key={episodio.id}>
+                  <Link to={`/episodio/${episodio.id}`}>
+                    Episodio {episodio.episode} - {episodio.name}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
         </article>
